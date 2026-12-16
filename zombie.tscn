@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://drwrl842poj0t"]
+
+[ext_resource type="Script" uid="uid://qdg0invmt7hr" path="res://zombie.gd" id="1_roy8y"]
+[ext_resource type="Texture2D" uid="uid://mc48lnpt5yjx" path="res://sprites/kenney_top-down-shooter/PNG/Zombie 1/zoimbie1_stand.png" id="1_uiaus"]
+[ext_resource type="PackedScene" path="res://resource_pickup.tscn" id="2_resource_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roy8y"]
+size = Vector2(32, 20)
+
+[node name="Zombie" type="CharacterBody2D" unique_id=397551604 groups=["zombies"]]
+input_pickable = false
+motion_mode = 1
+script = ExtResource("1_roy8y")
+scrap_scene = ExtResource("2_resource_pickup")
+drop_chance = 0.55
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1216218158]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_roy8y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1970502454]
+position = Vector2(0, -16)
+texture = ExtResource("1_uiaus")
+
