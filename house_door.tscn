@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://house_door.gd" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="DoorCollision"]
+size = Vector2(64, 12)
+
+[node name="HouseDoor" type="StaticBody2D" groups=["house_doors"]]
+script = ExtResource("1_door")
+
+[node name="DoorVisual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-32, -6, 32, -6, 32, 6, -32, 6)
+color = Color(0.25, 0.16, 0.1, 1)
+
+[node name="DoorHandle" type="Polygon2D" parent="."]
+position = Vector2(22, 0)
+polygon = PackedVector2Array(-2, -2, 2, -2, 2, 2, -2, 2)
+color = Color(0.85, 0.72, 0.36, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("DoorCollision")

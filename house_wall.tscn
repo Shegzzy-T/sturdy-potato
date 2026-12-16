@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://house_wall.gd" id="1_wall"]
+
+[sub_resource type="RectangleShape2D" id="WallCollision"]
+size = Vector2(64, 12)
+
+[node name="HouseWall" type="StaticBody2D" groups=["house_walls"]]
+script = ExtResource("1_wall")
+
+[node name="WallVisual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-32, -6, 32, -6, 32, 6, -32, 6)
+color = Color(0.38, 0.24, 0.12, 1)
+
+[node name="PlankLine" type="Line2D" parent="."]
+points = PackedVector2Array(-26, -2, 26, -2)
+width = 2.0
+default_color = Color(0.62, 0.42, 0.22, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("WallCollision")

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cgfjuqrlc5gjc"]
+
+[ext_resource type="Script" uid="uid://mijgrl7jdqp" path="res://bullet.gd" id="1_v8qja"]
+[ext_resource type="Texture2D" path="res://sprites/kenney_top-down-shooter/PNG/weapon_gun.png" id="2_t4vbm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2b2rl"]
+size = Vector2(16, 8)
+
+[node name="Bullet" type="Area2D" unique_id=926826236]
+script = ExtResource("1_v8qja")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=479218447]
+modulate = Color(1, 0.82, 0.42, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_t4vbm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=562043717]
+shape = SubResource("RectangleShape2D_2b2rl")

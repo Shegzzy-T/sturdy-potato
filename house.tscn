@@ -1,0 +1,59 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://house.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="HouseFootprint"]
+size = Vector2(78, 58)
+
+[node name="House" type="Area2D" groups=["houses", "battery_stashes"]]
+input_pickable = false
+script = ExtResource("1_script")
+starting_battery_count = 2
+
+[node name="Shadow" type="Polygon2D" parent="."]
+position = Vector2(0, 8)
+polygon = PackedVector2Array(-35, -3, -23, -13, 18, -13, 35, -3, 26, 11, -22, 11)
+color = Color(0.08, 0.1, 0.08, 0.38)
+
+[node name="HouseBody" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-28, -7, 0, -23, 28, -7, 28, 16, 0, 31, -28, 16)
+color = Color(0.58, 0.47, 0.34, 1)
+
+[node name="Roof" type="Polygon2D" parent="."]
+position = Vector2(0, -16)
+polygon = PackedVector2Array(-36, 0, 0, -22, 36, 0, 0, 20)
+color = Color(0.34, 0.19, 0.16, 1)
+
+[node name="Door" type="Polygon2D" parent="."]
+position = Vector2(0, 17)
+polygon = PackedVector2Array(-5, -8, 5, -8, 5, 8, -5, 8)
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="WindowLeft" type="Polygon2D" parent="."]
+position = Vector2(-16, 5)
+polygon = PackedVector2Array(-4, -4, 4, -4, 4, 3, -4, 3)
+color = Color(0.5, 0.75, 0.78, 1)
+
+[node name="WindowRight" type="Polygon2D" parent="."]
+position = Vector2(16, 5)
+polygon = PackedVector2Array(-4, -4, 4, -4, 4, 3, -4, 3)
+color = Color(0.5, 0.75, 0.78, 1)
+
+[node name="BatteryStack" type="Polygon2D" parent="."]
+position = Vector2(39, 15)
+polygon = PackedVector2Array(-5, -8, 5, -8, 5, 8, -5, 8)
+color = Color(0.28, 0.48, 0.46, 1)
+
+[node name="BatteryStackSecond" type="Polygon2D" parent="."]
+position = Vector2(48, 15)
+polygon = PackedVector2Array(-5, -8, 5, -8, 5, 8, -5, 8)
+color = Color(0.28, 0.48, 0.46, 1)
+
+[node name="BatteryCount" type="Label" parent="."]
+position = Vector2(28, -8)
+theme_override_font_sizes/font_size = 8
+text = "BAT x2"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("HouseFootprint")

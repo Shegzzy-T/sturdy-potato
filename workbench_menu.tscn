@@ -1,0 +1,119 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://workbench_menu.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://turret.tscn" id="2_turret"]
+[ext_resource type="PackedScene" path="res://shotgun_turret.tscn" id="3_shotgun"]
+[ext_resource type="PackedScene" path="res://workbench.tscn" id="4_bench"]
+[ext_resource type="PackedScene" path="res://house_anchor.tscn" id="5_anchor"]
+[ext_resource type="PackedScene" path="res://house_wall.tscn" id="6_wall"]
+[ext_resource type="PackedScene" path="res://house_door.tscn" id="7_door"]
+
+[node name="WorkbenchMenu" type="CanvasLayer"]
+script = ExtResource("1_script")
+standard_turret_scene = ExtResource("2_turret")
+shotgun_turret_scene = ExtResource("3_shotgun")
+workbench_scene = ExtResource("4_bench")
+house_anchor_scene = ExtResource("5_anchor")
+house_wall_scene = ExtResource("6_wall")
+house_door_scene = ExtResource("7_door")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -200.0
+offset_right = 220.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Workbench"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="CraftStandardButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Craft Standard Turret"
+
+[node name="CraftShotgunButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Craft Shotgun Turret"
+
+[node name="CraftBenchButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Craft Workbench"
+
+[node name="CraftAmmoButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Craft Ammo Pack"
+
+
+[node name="BuildPiecesButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Build House Pieces..."
+
+[node name="BuildingPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -180.0
+offset_right = 210.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BuildingPanel"]
+layout_mode = 2
+
+[node name="BuildingTitle" type="Label" parent="BuildingPanel/VBoxContainer"]
+layout_mode = 2
+text = "House Construction"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="CraftAnchorButton" type="Button" parent="BuildingPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Craft House Foundation (40 Wood)"
+
+[node name="CraftWallButton" type="Button" parent="BuildingPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Craft Wall Segment (10 Wood)"
+
+[node name="CraftDoorButton" type="Button" parent="BuildingPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Craft Door Segment (8 Wood)"
+
+[node name="BackButton" type="Button" parent="BuildingPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Back"
+
+[node name="DismantleButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Dismantle Workbench"
+
+[node name="CloseButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Close"

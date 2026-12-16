@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://save_point.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2_texture"]
+
+[sub_resource type="CircleShape2D" id="BeaconShape"]
+radius = 12.0
+
+[node name="SavePoint" type="Area2D"]
+input_pickable = false
+script = ExtResource("1_script")
+scrap_cost = 25
+
+[node name="Beacon" type="Sprite2D" parent="."]
+modulate = Color(0.35, 0.92, 1, 1)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("2_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("BeaconShape")

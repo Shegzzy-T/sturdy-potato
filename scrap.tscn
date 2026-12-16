@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cll41u5no2w1j"]
+
+[ext_resource type="Script" uid="uid://doviyt62guy1b" path="res://resource_pickup.gd" id="1_a3045"]
+[ext_resource type="Texture2D" uid="uid://c20emuaf50ejp" path="res://icon.svg" id="1_ktp86"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c5apd"]
+radius = 34.0
+
+[node name="scrap" type="Area2D" unique_id=704498425]
+input_pickable = false
+script = ExtResource("1_a3045")
+amount = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1852925680]
+shape = SubResource("CircleShape2D_c5apd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=773188501]
+modulate = Color(0.99215686, 0.84313726, 0, 1)
+position = Vector2(-1, 1)
+scale = Vector2(0.268, 0.25)
+texture = ExtResource("1_ktp86")

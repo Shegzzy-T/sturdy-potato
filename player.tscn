@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://pdydsv3gbv2t"]
+
+[ext_resource type="Texture2D" uid="uid://eqi06wb0cyyg" path="res://sprites/kenney_top-down-shooter/PNG/Soldier 1/soldier1_stand.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dgv17a1hax5r8" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" path="res://save_point.tscn" id="2_savepoint"]
+[ext_resource type="PackedScene" uid="uid://cgfjuqrlc5gjc" path="res://bullet.tscn" id="3_hqtel"]
+[ext_resource type="PackedScene" path="res://gun.tscn" id="4_gun"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(24, 14)
+
+[node name="Player" type="CharacterBody2D" unique_id=2143697019 groups=["player"]]
+motion_mode = 1
+script = ExtResource("1_onrkg")
+bullet_scene = ExtResource("3_hqtel")
+save_point_scene = ExtResource("2_savepoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=33607040]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=124204423]
+position = Vector2(0, -16)
+texture = ExtResource("1_4flbx")
+
+[node name="Gun" parent="." unique_id=68785020 instance=ExtResource("4_gun")]
+position = Vector2(24, -16)

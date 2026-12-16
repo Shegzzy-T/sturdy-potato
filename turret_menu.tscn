@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://turret_menu.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://turret.tscn" id="2_standard"]
+[ext_resource type="PackedScene" path="res://shotgun_turret.tscn" id="3_shotgun"]
+
+[node name="TurretMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_script")
+standard_turret_scene = ExtResource("2_standard")
+shotgun_turret_scene = ExtResource("3_shotgun")
+
+[node name="Panel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -140.0
+offset_right = 190.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(380, 280)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Choose a Turret"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Choose a turret, then right-click to place. Press Esc to cancel."
+horizontal_alignment = 1
+
+[node name="StandardButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Standard Turret — 25 Scrap"
+
+[node name="ShotgunButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Shotgun Turret — 40 Scrap"
+
+[node name="CloseButton" type="Button" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Cancel"

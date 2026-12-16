@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://house.gd" id="1_house"]
+
+[sub_resource type="RectangleShape2D" id="AnchorAreaShape"]
+size = Vector2(128, 128)
+
+[node name="HouseAnchor" type="Area2D" groups=["houses"]]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_house")
+starting_battery_count = 0
+is_battery_stash = false
+construction_enabled = true
+room_size = Vector2i(4, 4)
+segment_size = 64.0
+roof_wood_cost = 25
+has_roof = false
+
+[node name="BodyVisual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+color = Color(0.36, 0.34, 0.28, 0.8)
+
+[node name="RoofVisual" type="Polygon2D" parent="."]
+z_index = 2
+visible = false
+polygon = PackedVector2Array(-132, -132, 132, -132, 132, 132, -132, 132)
+color = Color(0.2, 0.27, 0.24, 0.96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("AnchorAreaShape")

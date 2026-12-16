@@ -1,0 +1,404 @@
+[gd_scene format=3 uid="uid://da8u73dpxgddd"]
+
+[ext_resource type="Script" uid="uid://05tdq1w8g1ak" path="res://save_manager.gd" id="1_4c57u"]
+[ext_resource type="PackedScene" uid="uid://pdydsv3gbv2t" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://drwrl842poj0t" path="res://zombie.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dgsuceb7dloe8" path="res://turret.tscn" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://coftsvs2bactq" path="res://zombie_spawner.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://6xplsyb2si7e" path="res://hud.gd" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://e42us4yj8gka" path="res://phase_manager.gd" id="7_272bh"]
+[ext_resource type="PackedScene" path="res://turret_menu.tscn" id="8_menu"]
+[ext_resource type="PackedScene" path="res://save_point.tscn" id="10_savepoint"]
+[ext_resource type="Script" uid="uid://corwsxi8du67o" path="res://inventory_menu.gd" id="11_efxa6"]
+[ext_resource type="PackedScene" path="res://workbench.tscn" id="12_workbench"]
+[ext_resource type="PackedScene" path="res://workbench_menu.tscn" id="13_workbench_menu"]
+[ext_resource type="PackedScene" path="res://resource_pickup.tscn" id="14_resource_pickup"]
+[ext_resource type="PackedScene" path="res://medkit.tscn" id="15_medkit"]
+[ext_resource type="PackedScene" path="res://full_heal_kit.tscn" id="16_full_heal"]
+[ext_resource type="Script" path="res://day_loot_spawner.gd" id="17_day_loot"]
+[ext_resource type="PackedScene" path="res://ammo_pickup.tscn" id="18_ammo_pickup"]
+[ext_resource type="Script" path="res://ground.gd" id="19_ground_script"]
+[ext_resource type="Texture2D" path="res://sprites/kenney_top-down-shooter/PNG/Tiles/tile_01.png" id="20_grass_tile"]
+[ext_resource type="Script" path="res://base_power.gd" id="21_base_power"]
+[ext_resource type="PackedScene" path="res://house.tscn" id="22_house"]
+[ext_resource type="PackedScene" path="res://solar_panel.tscn" id="23_solar_panel"]
+[ext_resource type="Script" path="res://old_house_generator.gd" id="24_old_houses"]
+[ext_resource type="PackedScene" path="res://house_anchor.tscn" id="25_house_anchor"]
+[ext_resource type="PackedScene" path="res://house_wall.tscn" id="26_house_wall"]
+[ext_resource type="PackedScene" path="res://house_door.tscn" id="27_house_door"]
+
+[node name="Main" type="Node2D" unique_id=478120809]
+script = ExtResource("1_4c57u")
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -100
+script = ExtResource("19_ground_script")
+ground_texture = ExtResource("20_grass_tile")
+ground_size = Vector2(4096, 4096)
+tile_size = 64.0
+ground_tint = Color(0.82, 0.9, 0.78, 1)
+
+[node name="World" type="Node2D" parent="." unique_id=51923571 groups=["world"]]
+y_sort_enabled = true
+
+[node name="Player" parent="World" unique_id=2143697019 instance=ExtResource("1_ig7tw")]
+
+[node name="Camera2D" type="Camera2D" parent="World/Player" unique_id=1476852398]
+
+[node name="Turret" parent="World" unique_id=1631981968 instance=ExtResource("2_h2yge")]
+position = Vector2(576, 14)
+
+[node name="SavePoint" parent="World" unique_id=1733780243 instance=ExtResource("10_savepoint")]
+position = Vector2(120, 96)
+
+[node name="Workbench" parent="World" unique_id=825984139 instance=ExtResource("12_workbench")]
+position = Vector2(-72, 48)
+
+[node name="StarterHouse" parent="World" instance=ExtResource("22_house")]
+position = Vector2(-280, -120)
+
+[node name="StarterSolarPanel" parent="World" instance=ExtResource("23_solar_panel")]
+position = Vector2(-360, -120)
+
+[node name="WoodPickup" parent="World" unique_id=1236895493 instance=ExtResource("14_resource_pickup")]
+position = Vector2(-160, -112)
+material_id = "wood"
+item_name = "Wood"
+amount = 20
+
+[node name="ScrapClusterEast01" parent="World" instance=ExtResource("14_resource_pickup")]
+position = Vector2(610, -350)
+material_id = "scrap_metal"
+item_name = "Scrap Metal"
+amount = 10
+
+[node name="ScrapClusterEast02" parent="World" instance=ExtResource("14_resource_pickup")]
+position = Vector2(656, -326)
+material_id = "scrap_metal"
+item_name = "Scrap Metal"
+amount = 10
+
+[node name="ScrapClusterEast03" parent="World" instance=ExtResource("14_resource_pickup")]
+position = Vector2(628, -402)
+material_id = "scrap_metal"
+item_name = "Scrap Metal"
+amount = 10
+
+[node name="WoodClusterWest01" parent="World" instance=ExtResource("14_resource_pickup")]
+position = Vector2(-610, 370)
+material_id = "wood"
+item_name = "Wood"
+amount = 8
+
+[node name="WoodClusterWest02" parent="World" instance=ExtResource("14_resource_pickup")]
+position = Vector2(-662, 392)
+material_id = "wood"
+item_name = "Wood"
+amount = 8
+
+[node name="WoodClusterWest03" parent="World" instance=ExtResource("14_resource_pickup")]
+position = Vector2(-576, 428)
+material_id = "wood"
+item_name = "Wood"
+amount = 8
+
+[node name="MedkitPickup" parent="World" unique_id=523919789 instance=ExtResource("15_medkit")]
+position = Vector2(180, 180)
+
+[node name="FullHealPickup" parent="World" unique_id=1781741630 instance=ExtResource("16_full_heal")]
+position = Vector2(-180, 180)
+
+[node name="ZombieSpawner" type="Node2D" parent="." unique_id=1895693539]
+script = ExtResource("5_lquwl")
+zombie_scene = ExtResource("2_0xm2m")
+base_wave_size = 7
+wave_increase = 5
+
+[node name="SpawnTimer" type="Timer" parent="ZombieSpawner" unique_id=370314847]
+wait_time = 2.0
+one_shot = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1260678823 groups=["hud"]]
+script = ExtResource("6_7mycd")
+
+[node name="StatusLabel" type="Label" parent="HUD" unique_id=191389900]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 820.0
+offset_bottom = 76.0
+text = "Scrap: 0 | wave: 0"
+resize_font_to_fit = true
+minimum_font_size = 14
+maximum_font_size = 20
+
+[node name="ResourceSummaryLabel" type="Label" parent="HUD"]
+custom_minimum_size = Vector2(600, 22)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -84.0
+offset_right = 300.0
+offset_bottom = -62.0
+text = "Scrap Metal: 0 | Wood: 0 | Beacons: 0 | Deployables: 0"
+horizontal_alignment = 1
+
+[node name="BeaconPointer" type="Label" parent="HUD"]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 58.0
+offset_right = 20.0
+offset_bottom = 98.0
+pivot_offset = Vector2(20, 20)
+theme_override_font_sizes/font_size = 28
+text = "▶"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BeaconLabel" type="Label" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 98.0
+offset_right = 100.0
+offset_bottom = 126.0
+text = "Save Beacon: 0m [B]"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ZombieAlertLabel" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 82.0
+offset_right = 320.0
+offset_bottom = 110.0
+visible = false
+text = ""
+theme_override_font_sizes/font_size = 18
+
+[node name="ZombieAlertFlash" type="ColorRect" parent="HUD"]
+anchor_bottom = 1.0
+offset_right = 8.0
+mouse_filter = 2
+color = Color(1, 0.28, 0.12, 1)
+visible = false
+
+[node name="PowerLabel" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 132.0
+offset_right = 400.0
+offset_bottom = 156.0
+text = "Power: 100/100 | Batteries: 1 | Solar: 1"
+
+[node name="QuickBar" type="HBoxContainer" parent="HUD" unique_id=1312154559]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -58.0
+offset_right = 420.0
+offset_bottom = -10.0
+alignment = 1
+
+[node name="Slot0" type="Button" parent="HUD/QuickBar" unique_id=662877656]
+custom_minimum_size = Vector2(84, 40)
+layout_mode = 2
+text = "[1] ---"
+
+[node name="Slot1" type="Button" parent="HUD/QuickBar" unique_id=813543249]
+custom_minimum_size = Vector2(84, 40)
+layout_mode = 2
+text = "[2] ---"
+
+[node name="Slot2" type="Button" parent="HUD/QuickBar" unique_id=902896416]
+custom_minimum_size = Vector2(84, 40)
+layout_mode = 2
+text = "[3] ---"
+
+[node name="Slot3" type="Button" parent="HUD/QuickBar" unique_id=1849178337]
+custom_minimum_size = Vector2(84, 40)
+layout_mode = 2
+text = "[4] ---"
+
+[node name="GearLabel" type="Label" parent="HUD/QuickBar" unique_id=1062827209]
+custom_minimum_size = Vector2(350, 40)
+layout_mode = 2
+text = "Hand: Gun | Scrap Metal: 0 | Wood: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TurretButton" type="Button" parent="HUD/QuickBar" unique_id=1851611439]
+custom_minimum_size = Vector2(105, 40)
+layout_mode = 2
+text = "Turrets"
+
+[node name="PhaseManager" type="Node" parent="." unique_id=284400938]
+script = ExtResource("7_272bh")
+day_duration = 45.0
+night_duration = 25.0
+spawner_path = NodePath("../ZombieSpawner")
+
+[node name="OldHouseGenerator" type="Node" parent="."]
+script = ExtResource("24_old_houses")
+house_anchor_scene = ExtResource("25_house_anchor")
+wall_scene = ExtResource("26_house_wall")
+door_scene = ExtResource("27_house_door")
+
+[node name="BasePower" type="Node" parent="." groups=["base_power", "power_manager", "save_state"]]
+script = ExtResource("21_base_power")
+starting_batteries = 2
+
+[node name="DayLootSpawner" type="Node" parent="." unique_id=1198240316]
+script = ExtResource("17_day_loot")
+resource_pickup_scene = ExtResource("14_resource_pickup")
+medkit_scene = ExtResource("15_medkit")
+full_heal_kit_scene = ExtResource("16_full_heal")
+ammo_pack_scene = ExtResource("18_ammo_pickup")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1353983171]
+
+[node name="TurretMenu" parent="." unique_id=216912804 instance=ExtResource("8_menu")]
+
+[node name="WorkbenchMenu" parent="." unique_id=1659783461 instance=ExtResource("13_workbench_menu")]
+
+[node name="InventoryMenu" type="CanvasLayer" parent="." unique_id=1683755964]
+script = ExtResource("11_efxa6")
+
+[node name="Panel" type="PanelContainer" parent="InventoryMenu" unique_id=1658701365]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -280.0
+offset_right = 280.0
+offset_bottom = 280.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryMenu/Panel" unique_id=1806350788]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="InventoryMenu/Panel/VBoxContainer" unique_id=1373575493]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "INVENTORY — Hold and drag items to move them"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="InventoryMenu/Panel/VBoxContainer" unique_id=1167806857]
+layout_mode = 2
+columns = 4
+
+[node name="Slot0" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=45457144]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "[1] Empty"
+
+[node name="Slot1" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=434381024]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "[2] Empty"
+
+[node name="Slot2" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=709332247]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "[3] Empty"
+
+[node name="Slot3" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=1597326455]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "[4] Empty"
+
+[node name="Slot4" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=815886858]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot5" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=547708481]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot6" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=1146472911]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot7" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=966842224]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot8" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=555066472]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot9" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=1590316950]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot10" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=1095267843]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot11" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=78359559]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot12" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=215436058]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot13" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=1225757870]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot14" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=404987126]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="Slot15" type="Button" parent="InventoryMenu/Panel/VBoxContainer/GridContainer" unique_id=1300159311]
+custom_minimum_size = Vector2(105, 48)
+layout_mode = 2
+text = "Empty"
+
+[node name="InfoLabel" type="Label" parent="InventoryMenu/Panel/VBoxContainer" unique_id=115079200]
+custom_minimum_size = Vector2(520, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Select an item slot"
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="InventoryMenu/Panel/VBoxContainer" unique_id=1894629661]
+layout_mode = 2
+
+[node name="UseButton" type="Button" parent="InventoryMenu/Panel/VBoxContainer/Buttons" unique_id=296767490]
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+disabled = true
+text = "Select / Hold"
+
+[node name="ToHotbarButton" type="Button" parent="InventoryMenu/Panel/VBoxContainer/Buttons" unique_id=1370233750]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+disabled = true
+text = "Move to Quick Bar"
+
+[node name="CloseButton" type="Button" parent="InventoryMenu/Panel/VBoxContainer/Buttons" unique_id=1538855891]
+custom_minimum_size = Vector2(100, 42)
+layout_mode = 2
+text = "Close"
